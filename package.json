@@ -1,0 +1,68 @@
+{
+    "name": "chat-exporter",
+    "displayName": "Chat Exporter",
+    "description": "Export Cursor/Trae AI chat conversations to HTML",
+    "version": "0.0.1",
+    "icon": "logo_256.png",
+    "publisher": "wangyudong",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git@github.com:lasoons/ChatExporter.git"
+    },
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "trae-chat-exporter.exportChat",
+                "title": "Export Chat",
+                "icon": "$(export)"
+            },
+            {
+                "command": "trae-chat-exporter.copyScript",
+                "title": "Copy Export Script to Clipboard",
+                "icon": "$(clippy)"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "trae-chat-exporter.exportChat",
+                    "group": "navigation",
+                    "when": "true"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "trae-chat-exporter.exportChat",
+                    "title": "Trae: Export Chat to HTML"
+                },
+                {
+                    "command": "trae-chat-exporter.copyScript",
+                    "title": "Trae: Copy Export Script to Clipboard"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^18.0.0",
+        "@types/vscode": "^1.74.0",
+        "typescript": "^5.0.0",
+        "@vscode/vsce": "^2.22.0"
+    }
+}
